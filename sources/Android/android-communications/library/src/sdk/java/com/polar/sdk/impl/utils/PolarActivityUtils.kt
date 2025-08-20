@@ -206,8 +206,8 @@ internal object PolarActivityUtils {
             condition = condition)
             .map {
                 it.first
-            }.onErrorResumeNext { throwable: Throwable ->
-                Flowable.error(Exception(throwable))
+            }.onErrorResumeNext { _: Throwable ->
+                Flowable.empty()
             }
     }
 
