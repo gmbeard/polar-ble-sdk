@@ -9,6 +9,14 @@ plugins {
 
 import java.util.regex.Pattern
 
+configurations.all {
+    resolutionStrategy {
+        force "com.google.protobuf:protobuf-javalite:4.32.0"
+        force "com.google.protobuf:protobuf-java:4.32.0"
+        force "com.google.protobuf:protobuf-java-util:4.32.0"
+    }
+}
+
 def getVersion = { ->
     def stdout = new ByteArrayOutputStream()
     exec {
@@ -108,7 +116,8 @@ tasks.dokkaJavadoc.configure {
 
 protobuf {
     protoc {
-        artifact = "com.google.protobuf:protoc:3.20.0"
+        //artifact = "com.google.protobuf:protoc:32.0"
+        path = "/opt/homebrew/bin/protoc"
     }
     generateProtoTasks {
         all().each { task ->
@@ -129,7 +138,8 @@ dependencies {
     implementation "androidx.core:core-ktx:1.9.0"
     implementation "joda-time:joda-time:2.12.2"
     implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
-    implementation 'com.google.protobuf:protobuf-javalite:3.20.0'
+    implementation(platform('com.google.protobuf:protobuf-bom:4.32.0'))
+    implementation 'com.google.protobuf:protobuf-javalite'
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.retrofit2:adapter-rxjava3:2.9.0'
